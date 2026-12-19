@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    background-color: #1e0b3b;
+    color: #fff5e4;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Deep purple arcade concentric arena background inspired by reference art */
+.arena-bg {
+  background:
+    radial-gradient(circle at 50% 44%, rgba(124, 58, 237, 0.55) 0%, rgba(76, 29, 149, 0.42) 28%, rgba(30, 11, 59, 0.96) 72%),
+    linear-gradient(180deg, #210c42 0%, #16072d 100%);
+  position: relative;
+}
+
+.arena-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(255, 245, 228, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  z-index: 0;
+}
+
+/* Comic-book halftone dots overlay */
+.comic-halftone {
+  background-image: radial-gradient(rgba(26, 10, 46, 0.24) 1.5px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+
+.comic-halftone-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.4px, transparent 1.4px);
+  background-size: 10px 10px;
+}
+
+/* Bold arcade outlined display text */
+.comic-text-shadow {
+  text-shadow:
+    3px 3px 0 #1a0a2e,
+    -2px -2px 0 #1a0a2e,
+    2px -2px 0 #1a0a2e,
+    -2px 2px 0 #1a0a2e,
+    0 5px 0 #1a0a2e;
+}
+
+.comic-text-shadow-lg {
+  text-shadow:
+    4px 4px 0 #1a0a2e,
+    -3px -3px 0 #1a0a2e,
+    3px -3px 0 #1a0a2e,
+    -3px 3px 0 #1a0a2e,
+    0 8px 0 #1a0a2e,
+    0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Tactile arcade rounded buttons */
+.btn-arcade {
+  @apply inline-flex items-center justify-center gap-2 font-heading font-bold tracking-wide rounded-2xl border-[3px] border-arcade-ink transition-all duration-150 select-none active:translate-y-[3px];
+  box-shadow: 0 5px 0 #1a0a2e;
+}
+
+.btn-arcade:active {
+  box-shadow: 0 2px 0 #1a0a2e;
+}
+
+.btn-arcade:disabled {
+  @apply opacity-55 cursor-not-allowed active:translate-y-0;
+}
+
+.btn-primary {
+  @apply btn-arcade text-arcade-cream;
+  background: linear-gradient(135deg, #ff7a2f 0%, #ff4d5a 48%, #ff2e88 100%);
+  box-shadow: 0 6px 0 #1a0a2e, 0 10px 24px rgba(255, 46, 136, 0.35);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 7px 0 #1a0a2e, 0 14px 28px rgba(255, 46, 136, 0.45);
+}
+
+.btn-secondary {
+  @apply btn-arcade bg-arcade-cream text-arcade-ink;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-yellow {
+  @apply btn-arcade bg-arcade-yellow text-arcade-ink;
+}
+
+.btn-yellow:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  @apply btn-arcade bg-arcade-violet/80 text-arcade-cream border-white/20;
+  box-shadow: 0 4px 0 #1a0a2e;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  @apply bg-arcade-plum;
+}
+
+.card-arcade {
+  @apply rounded-3xl border-[3px] border-arcade-ink bg-arcade-violet/90 backdrop-blur-md;
+  box-shadow: 0 8px 0 #1a0a2e, 0 18px 40px rgba(0, 0, 0, 0.38);
+}
+
+.card-cream {
+  @apply rounded-3xl border-[3px] border-arcade-ink bg-arcade-cream text-arcade-ink;
+  box-shadow: 0 8px 0 #1a0a2e, 0 18px 40px rgba(0, 0, 0, 0.32);
+}
+
+/* Custom arcade range sliders */
+input[type='range'].arcade-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: 9999px;
+  border: 2px solid #1a0a2e;
+  background: #2e1159;
+  outline: none;
+}
+
+input[type='range'].arcade-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ffd426 0%, #ff7a2f 100%);
+  border: 3px solid #1a0a2e;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #1a0a2e;
+  transition: transform 0.12s ease;
+}
+
+input[type='range'].arcade-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type='range'].arcade-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ffd426 0%, #ff7a2f 100%);
+  border: 3px solid #1a0a2e;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #1a0a2e;
+}
+
+/* Impact flash animation */
+@keyframes impactFlash {
+  0% { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+
+.impact-flash {
+  animation: impactFlash 190ms ease-out forwards;
+}
+
+/* Prevent accidental image drag inside arena */
+.no-drag {
+  -webkit-user-drag: none;
+  user-select: none;
+  touch-action: manipulation;
+}

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none">
+  <defs>
+    <!-- Main glossy coral-red to hot-pink leather body -->
+    <radialGradient id="gloveBodyL" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFB18A"/>
+      <stop offset="22%" stop-color="#FF6B57"/>
+      <stop offset="56%" stop-color="#FF2E88"/>
+      <stop offset="86%" stop-color="#C91568"/>
+      <stop offset="100%" stop-color="#6B1459"/>
+    </radialGradient>
+
+    <!-- Top glossy orange-pink sheen -->
+    <linearGradient id="gloveRimTop" x1="0%" y1="0%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#FFE0B5" stop-opacity="0.92"/>
+      <stop offset="35%" stop-color="#FF8E53" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FF2E88" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Bottom bounce glow (cyan-magenta like arcade rim light) -->
+    <linearGradient id="gloveBounce" x1="15%" y1="100%" x2="80%" y2="30%">
+      <stop offset="0%" stop-color="#FF9EE5" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#B04BFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FF2E88" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Puff thumb gradient -->
+    <radialGradient id="thumbGrad" cx="42%" cy="32%" r="66%">
+      <stop offset="0%" stop-color="#FFC29B"/>
+      <stop offset="30%" stop-color="#FF625A"/>
+      <stop offset="72%" stop-color="#D91E72"/>
+      <stop offset="100%" stop-color="#6E1255"/>
+    </radialGradient>
+
+    <!-- Cuff gradient -->
+    <linearGradient id="cuffGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF8F6B"/>
+      <stop offset="32%" stop-color="#FF4757"/>
+      <stop offset="75%" stop-color="#C0165F"/>
+      <stop offset="100%" stop-color="#6A104A"/>
+    </linearGradient>
+
+    <!-- Wrist strap -->
+    <linearGradient id="wristGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE07D"/>
+      <stop offset="55%" stop-color="#FF7A2F"/>
+      <stop offset="100%" stop-color="#E62272"/>
+    </linearGradient>
+
+    <!-- Soft drop glow -->
+    <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1A0A2E" flood-opacity="0.55"/>
+    </filter>
+
+    <!-- Gloss blur -->
+    <filter id="blurSheen" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4.5"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#softGlow)">
+    <!-- Wrist / cuff strap -->
+    <path d="M22 92 C14 114, 14 162, 26 196 L78 202 C92 162, 92 118, 76 86 Z"
+          fill="url(#cuffGrad)" stroke="#1A0A2E" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Inner wrist highlight band -->
+    <path d="M31 102 C25 122, 25 160, 34 187 L56 190 C65 160, 64 122, 56 97 Z"
+          fill="url(#wristGlow)" opacity="0.55"/>
+    <!-- Cuff crease stitch -->
+    <path d="M62 94 C72 126, 72 160, 63 196" stroke="#1A0A2E" stroke-width="3" stroke-opacity="0.45" stroke-linecap="round"/>
+
+    <!-- Cuff rim collar -->
+    <ellipse cx="78" cy="144" rx="14" ry="56" fill="#FF3A73" stroke="#1A0A2E" stroke-width="5"/>
+    <ellipse cx="78" cy="144" rx="7" ry="48" fill="#FF9270" opacity="0.38"/>
+
+    <!-- Main puffy glove fist pointing RIGHT -->
+    <path d="M74 96
+             C96 54, 152 28, 212 36
+             C272 44, 304 82, 304 134
+             C304 188, 266 226, 204 226
+             C152 226, 102 214, 76 194
+             C66 164, 66 128, 74 96 Z"
+          fill="url(#gloveBodyL)" stroke="#1A0A2E" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Bottom bounce light -->
+    <path d="M96 184 C128 214, 182 222, 236 212 C272 204, 294 176, 297 148
+             C284 182, 248 202, 198 202 C148 202, 114 192, 96 184 Z"
+          fill="url(#gloveBounce)"/>
+
+    <!-- Deep crease under knuckle ridge -->
+    <path d="M126 146 C158 172, 208 184, 246 176 C268 171, 282 158, 288 144"
+          stroke="#5A0B45" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+
+    <!-- Glossy upper dome rim -->
+    <path d="M108 88 C134 52, 186 38, 236 48 C272 56, 290 78, 292 104
+             C272 78, 242 64, 202 62 C162 60, 130 74, 108 88 Z"
+          fill="url(#gloveRimTop)" filter="url(#blurSheen)"/>
+
+    <!-- Crisp arcade specular pill -->
+    <ellipse cx="182" cy="70" rx="44" ry="13" transform="rotate(-10 182 70)"
+             fill="#FFF5E4" opacity="0.58"/>
+    <ellipse cx="242" cy="84" rx="14" ry="6" transform="rotate(24 242 84)"
+             fill="#FFF5E4" opacity="0.72"/>
+
+    <!-- Big rounded puffy thumb tucked across the front -->
+    <path d="M96 140
+             C112 108, 158 96, 192 108
+             C226 120, 236 146, 224 166
+             C212 186, 174 190, 138 182
+             C108 176, 88 158, 96 140 Z"
+          fill="url(#thumbGrad)" stroke="#1A0A2E" stroke-width="5.5" stroke-linejoin="round"/>
+
+    <!-- Thumb top highlight -->
+    <ellipse cx="154" cy="126" rx="34" ry="11" transform="rotate(6 154 126)"
+             fill="#FFF5E4" opacity="0.45"/>
+
+    <!-- Sparkle star on knuckles (matching user's reference art!) -->
+    <g transform="translate(248, 162)">
+      <path d="M0 -14 L3.5 -3.5 L14 0 L3.5 3.5 L0 14 L-3.5 3.5 L-14 0 L-3.5 -3.5 Z"
+            fill="#FFF5E4"/>
+    </g>
+    <g transform="translate(116, 82) scale(0.55)">
+      <path d="M0 -14 L3.5 -3.5 L14 0 L3.5 3.5 L0 14 L-3.5 3.5 L-14 0 L-3.5 -3.5 Z"
+            fill="#FFF5E4" opacity="0.9"/>
+    </g>
+  </g>
+</svg>

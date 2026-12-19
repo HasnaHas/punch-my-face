@@ -1,0 +1,52 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isRegisteredOwner(uid) {
+      return isSignedIn()
+        && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    function isValidImage() {
+      return request.resource.size > 0
+        && request.resource.size <= 8 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|jpg|png|webp)');
+    }
+
+    // Private per-user saved photos — only the authenticated non-anonymous owner can upload/read/delete.
+    match /users/{uid}/photos/{fileName} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow create, update: if isRegisteredOwner(uid) && isValidImage();
+      allow delete: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Temporary guest session photos (never public; only the guest owner can access).
+    match /users/{uid}/temp/{fileName} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow create, update: if isSignedIn() && request.auth.uid == uid && isValidImage();
+      allow delete: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Custom voice recordings (max 5 MB audio; owner-only write/delete)
+    match /users/{uid}/voices/{fileName} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('audio/.*');
+      allow delete: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Block all other paths
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

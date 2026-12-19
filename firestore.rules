@@ -1,0 +1,116 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isRegisteredUser() {
+      return isSignedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    function isValidUserProfile(data, uid) {
+      return data.uid == uid
+        && data.displayName is string
+        && data.displayName.size() <= 80
+        && data.accountType in ['guest', 'google']
+        && (!('email' in data) || data.email == null || data.email is string)
+        && (!('photoURL' in data) || data.photoURL == null || data.photoURL is string);
+    }
+
+    // users/{uid}
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && isValidUserProfile(request.resource.data, uid);
+      allow update: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 80;
+      allow delete: if isOwner(uid);
+    }
+
+    // savedPhotos/{photoId}
+    match /savedPhotos/{photoId} {
+      allow read: if isSignedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create: if isRegisteredUser()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.storagePath is string
+        && request.resource.data.storagePath.matches('users/' + request.auth.uid + '/photos/.*')
+        && request.resource.data.fileName is string
+        && request.resource.data.fileName.size() <= 160
+        && request.resource.data.mimeType in ['image/jpeg', 'image/jpg', 'image/png', 'image/webp']
+        && request.resource.data.sizeBytes is int
+        && request.resource.data.sizeBytes > 0
+        && request.resource.data.sizeBytes <= 8 * 1024 * 1024;
+      allow update: if isRegisteredUser()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // gameSessions/{sessionId}
+    match /gameSessions/{sessionId} {
+      allow read: if isSignedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.totalPunches is int
+        && request.resource.data.totalPunches >= 0
+        && request.resource.data.totalPunches <= 100000
+        && request.resource.data.damageLevel is int
+        && request.resource.data.damageLevel >= 0
+        && request.resource.data.damageLevel <= 5;
+      allow update: if isSignedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.totalPunches is int
+        && request.resource.data.totalPunches >= 0
+        && request.resource.data.totalPunches <= 100000;
+      allow delete: if isSignedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // userSettings/{uid}
+    match /userSettings/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.voiceVolume is number
+        && request.resource.data.voiceVolume >= 0
+        && request.resource.data.voiceVolume <= 1
+        && request.resource.data.sfxVolume is number
+        && request.resource.data.sfxVolume >= 0
+        && request.resource.data.sfxVolume <= 1
+        && request.resource.data.muted is bool
+        && request.resource.data.voiceEnabled is bool
+        && request.resource.data.notificationsEnabled is bool;
+      allow delete: if isOwner(uid);
+    }
+
+    // customVoices/{voiceId} (private by default; readable by all signed-in users when isShared == true)
+    match /customVoices/{voiceId} {
+      allow read: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || resource.data.isShared == true);
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.sizeBytes is int
+        && request.resource.data.sizeBytes > 0
+        && request.resource.data.sizeBytes <= 5 * 1024 * 1024;
+      allow update: if isSignedIn() && (
+        resource.data.ownerUid == request.auth.uid ||
+        (resource.data.isShared == true && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reportCount', 'reportedBy', 'updatedAt']))
+      );
+      allow delete: if isSignedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // Deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
