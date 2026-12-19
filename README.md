@@ -135,3 +135,6 @@ npm run build
 firebase deploy --only hosting
 ```
 `firebase.json` is pre-configured for SPA rewrites (`** -> /index.html`) and immutable asset caching.
+
+Demo : https://punch-my-face.vercel.app/
+
